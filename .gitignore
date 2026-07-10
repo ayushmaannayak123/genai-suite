@@ -1,0 +1,33 @@
+# 1. Virtual Environments
+venv/
+env/
+.env
+
+# 2. Python Caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# 3. Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+
+# 4. Databases
+*.db
+*.sqlite3
+
+# 5. ML Models & Large Weights
+*.pkl
+backend/model.pkl
+*.pt
+*.pth
+
+# 6. Data & Media (Keep the folder structure, but ignore the heavy files)
+data/raw/*.csv
+data/synthetic/*.zip
+data/synthetic/images/*.png
+data/nltk_data/
+
+# 7. System Files (Mac/Windows hidden files)
+.DS_Store
+Thumbs.db

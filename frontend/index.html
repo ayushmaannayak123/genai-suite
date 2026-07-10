@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Survival Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Titanic Survival Predictor</h1>
+            <p>Powered by Random Forest & FastAPI</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="panel form-panel">
+                <h2>Passenger Details</h2>
+                <form id="prediction-form">
+                    <div class="form-group">
+                        <label for="Pclass">Ticket Class</label>
+                        <select id="Pclass" required>
+                            <option value="1">1st Class (Luxury)</option>
+                            <option value="2">2nd Class</option>
+                            <option value="3">3rd Class (Economy)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="Sex">Sex</label>
+                        <select id="Sex" required>
+                            <option value="0">Male</option>
+                            <option value="1">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Age">Age</label>
+                        <input type="number" id="Age" value="28" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="SibSp">Siblings/Spouses Aboard</label>
+                        <input type="number" id="SibSp" value="0" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Parch">Parents/Children Aboard</label>
+                        <input type="number" id="Parch" value="0" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Fare">Passenger Fare ($)</label>
+                        <input type="number" id="Fare" value="32.20" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Embarked">Port of Embarkation</label>
+                        <select id="Embarked" required>
+                            <option value="0">Cherbourg</option>
+                            <option value="1">Queenstown</option>
+                            <option value="2">Southampton</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="submit-btn">Run Prediction Model</button>
+                </form>
+            </div>
+
+            <div class="panel result-panel">
+                <h2>AI Prediction</h2>
+                <div id="loading" class="hidden">Analyzing data...</div>
+                
+                <div id="result-content" class="hidden">
+                    <div class="status-badge" id="survival-status"></div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span>Survival Probability</span>
+                            <h3 id="prob-survived">--%</h3>
+                        </div>
+                        <div class="stat-box">
+                            <span>Perish Probability</span>
+                            <h3 id="prob-perished">--%</h3>
+                        </div>
+                    </div>
+
+                    <div class="explanation-box">
+                        <h3>Model Explainability</h3>
+                        <p><strong>Top Positive Factor:</strong> <span id="exp-pos">--</span></p>
+                        <p><strong>Top Negative Factor:</strong> <span id="exp-neg">--</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
