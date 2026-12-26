@@ -1,187 +1,91 @@
-# Titanic Survival Analytics & Generative AI Suite
+# Titanic Survival Analytics and Generative AI Suite
 
-An end-to-end Data Science and Generative AI portfolio project, covering the full MLOps lifecycle from data engineering to deep learning.
+A data science project built around the Titanic dataset. It cleans the data, tests hypotheses, compares models and serves survival predictions through a FastAPI backend with a small web page. Two separate experiments try out generative AI: a Gemini agent that writes its own charts, and a BigGAN image generator.
 
----
+## What is in it
 
-## Overview
+- **ETL**: cleans the raw Kaggle data and splits it into four SQLite tables (passengers, journey, family, survival).
+- **Analysis**: exploratory charts and hypothesis tests in a notebook.
+- **Model comparison**: logistic regression, random forest, gradient boosting and a stacking ensemble, plus tuning with GridSearchCV.
+- **Prediction API and web page**: FastAPI serves a random forest, and a plain HTML and JavaScript page calls it.
+- **Gemini chart agent**: sends the column names to Gemini 2.5 Flash, gets plotting code back and runs it.
+- **BigGAN demo**: generates sample images (a tabby cat and a golden retriever) with pretrained PyTorch weights. It is separate from the Titanic data.
 
-This project demonstrates the transition from traditional predictive analytics to generative AI engineering by combining data engineering, machine learning, backend development, and AI-powered automation into a single production-style pipeline.
+## Results
 
-### Features
+From `notebooks/02_model_training.ipynb`:
 
-- **ETL Pipeline & Normalized Database**
-  - Cleans and preprocesses raw Titanic data.
-  - Stores transformed data in a normalized SQLite database.
+| Model | Accuracy | Measured on |
+|---|---|---|
+| Gradient boosting | 82.4% | 5-fold cross-validation |
+| Logistic regression | 79.2% | 5-fold cross-validation |
+| Random forest | 78.8% | 5-fold cross-validation |
+| Stacking ensemble | 82.1% | Held-out test set |
+| Tuned random forest | 80.5% | Held-out test set |
 
-- **Predictive Engine**
-  - Random Forest and Stacking Classifier models for survival prediction.
-  - Hyperparameter tuning using GridSearchCV.
-  - Model served through a FastAPI REST API.
-
-- **Generative AI Agent**
-  - Powered by **Google Gemini 2.5 Flash**.
-  - Dynamically generates Python visualization code from natural language prompts.
-
-- **Deep Learning Pipeline**
-  - Uses **PyTorch** and **BigGAN** to generate synthetic passenger-style images.
-  - Demonstrates integration of deep learning into a traditional ML workflow.
-
----
-
-## Tech Stack
-
-| Category | Technologies |
-|----------|--------------|
-| **Language** | Python 3.12 |
-| **Machine Learning** | Scikit-learn |
-| **Deep Learning** | PyTorch, BigGAN |
-| **Backend** | FastAPI, Uvicorn |
-| **Generative AI** | Google Gemini 2.5 Flash API |
-| **Database** | SQLite (Normalized Schema) |
-| **Visualization** | Matplotlib, Seaborn |
-| **Deployment** | Docker |
-
----
-
-## Key Insights
-
-- **Top Predictive Features**
-  - Passenger Sex
-  - Ticket Class (Pclass)
-  - Fare
-
-- **Model Optimization**
-  - Hyperparameter tuning using **GridSearchCV**
-  - Final model built using a **Stacking Classifier** for improved predictive performance.
-
-- **Database Engineering**
-  - Built a normalized SQLite schema for efficient querying and analytics.
-
----
-
-## Project Structure
+## Project structure
 
 ```text
-titanic-genai-portfolio/
-│
-├── backend/                  # FastAPI backend and trained model
-│   ├── main.py
-│   ├── model.pkl
-│   └── ...
-│
+genai-suite/
+├── backend/
+│   ├── main.py               # FastAPI prediction API
+│   ├── train_model.py        # trains and saves the random forest
+│   └── requirements.txt      # packages for the API only
+├── frontend/                 # web page that calls the API
 ├── data/
-│   ├── raw/                  # Original Titanic dataset
-│   ├── gold/                 # Cleaned dataset
-│   └── synthetic/            # Generated synthetic images
-│
+│   ├── gold/                 # cleaned dataset
+│   └── synthetic/            # list of generated images
 ├── notebooks/
-│   ├── EDA.ipynb
-│   ├── Hypothesis_Testing.ipynb
-│   └── Model_Training.ipynb
-│
-├── gemini_agent.py           # Gemini-powered visualization agent
-├── biggan_generator.py       # BigGAN image generation pipeline
-├── database_builder.py       # ETL + SQLite database creation
-├── requirements.txt
-├── Dockerfile
-└── README.md
+│   ├── etl_pipeline.py       # raw CSV to cleaned dataset
+│   ├── 01_eda_and_testing.ipynb
+│   └── 02_model_training.ipynb
+├── database_builder.py       # builds the SQLite tables
+├── gemini_agent.py           # Gemini chart agent
+├── biggan_generator.py       # BigGAN demo
+└── requirements.txt          # packages for everything
 ```
 
----
-
-## Installation
-
-Clone the repository:
+## Setup
 
 ```bash
-git clone <repository-url>
-cd titanic-genai-portfolio
-```
+git clone https://github.com/ayushmaannayak123/genai-suite.git
+cd genai-suite
 
-Create and activate a virtual environment:
-
-```bash
 python -m venv venv
+venv\Scripts\activate           # macOS/Linux: source venv/bin/activate
+
+pip install -r backend/requirements.txt
 ```
 
-### Windows
+That covers the API and the notebooks' main packages. For the Gemini and BigGAN scripts, run `pip install -r requirements.txt` instead. It downloads PyTorch, so it is much larger.
+
+Download `train.csv` from the Kaggle Titanic competition and put it in `data/raw/`.
+
+## Run the prediction app
 
 ```bash
-venv\Scripts\activate
+cd backend
+python train_model.py
+uvicorn main:app --reload
 ```
 
-### Linux/macOS
+Then open `frontend/index.html` in a browser.
+
+## Run the other parts
+
+Run these from the project root:
 
 ```bash
-source venv/bin/activate
+python notebooks/etl_pipeline.py    # rebuild the cleaned dataset
+python database_builder.py          # build data/gold/titanic.db
+python biggan_generator.py          # generate the sample images
 ```
 
-Install the required dependencies:
+The Gemini agent needs a free API key from Google AI Studio:
 
 ```bash
-pip install -r requirements.txt
-```
-
----
-
-## Dataset
-
-Download the Titanic dataset from Kaggle and place:
-
-```
-train.csv
-```
-
-inside:
-
-```text
-data/raw/
-```
-
----
-
-## Running the Project
-
-### 1. Build the Database
-
-```bash
-python database_builder.py
-```
-
----
-
-### 2. Launch the FastAPI Backend
-
-```bash
-uvicorn backend.main:app --reload
-```
-
----
-
-### 3. Run the Gemini Visualization Agent
-
-```bash
+set GEMINI_API_KEY=your-key         # PowerShell: $env:GEMINI_API_KEY="your-key"
 python gemini_agent.py
 ```
 
----
-
-### 4. Generate Synthetic Images
-
-```bash
-python biggan_generator.py
-```
-
----
-
-## Project Objectives
-
-- Build an end-to-end ML pipeline.
-- Design an ETL workflow and normalized relational database.
-- Deploy predictive models as REST APIs.
-- Integrate Large Language Models for automated analytics.
-- Explore deep learning–based synthetic image generation.
-- Demonstrate production-ready software engineering practices.
-
----
+It runs the code Gemini returns directly on your machine, so only use it locally.
