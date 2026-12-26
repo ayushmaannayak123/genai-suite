@@ -1,0 +1,13 @@
+-r backend/requirements.txt
+
+# Notebooks
+scipy
+
+# gemini_agent.py
+google-generativeai
+
+# biggan_generator.py
+torch
+torchvision
+pytorch-pretrained-biggan
+nltk

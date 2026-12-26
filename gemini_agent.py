@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import google.generativeai as genai
 import re
@@ -7,8 +8,10 @@ import seaborn as sns
 print("--- INITIALIZING GEMINI DATA AGENT ---")
 
 # 1. Configure the AI
-# Replace with your actual Google AI Studio API Key
-API_KEY = "GEMINI_API_KEY" 
+# Read from the environment so the key never ends up in the repo
+API_KEY = os.environ.get("GEMINI_API_KEY")
+if not API_KEY:
+    raise SystemExit("Set the GEMINI_API_KEY environment variable first (free key from Google AI Studio).")
 genai.configure(api_key=API_KEY)
 
 # Using 2.5 Flash for high-speed code generation
